@@ -132,6 +132,15 @@ This document identifies, compares, and contrasts multiple off-the-shelf and cus
 **Choice:** Option 1: STMicroelectronics L7805CV Linear Regulator  
 **Rationale:** We chose the STMicro regulator because it's a dependable, standard part that gives us a clean 5V output without adding switching noise to our sensitive analog sensor lines. The TO-220 package also makes it simple to mount and handle during testing.
 
+## Summary of Final Major Components
+
+| Ref. Des. | Component Role | Manufacturer | Part Number | Prototype Cost | Production Cost | Subsystem Function |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| **U1** | Microcontroller | Microchip Technology | `DM164150` (`PIC18F57Q43` Curiosity Nano) | $10.61 | $9.99 | Reads conditioned analog sensor voltage via ADC, runs firmware logic, and communicates via UART |
+| **U2** | Quad Operational Amplifier | Microchip Technology | `MCP6004-I/P` | $0.60 | $0.45 | Buffers and scales the photoresistor voltage divider signal (`0–5 V` rail-to-rail) |
+| **U3** | +5 V Linear Voltage Regulator | STMicroelectronics | `L7805CV` | $1.14 | $0.55 | Steps down the external DC input voltage to a regulated `+5 V` rail |
+| **R1** | Ambient Light Sensor (Photoresistor) | Advanced Photonix | `PDV-P8103` | $0.77 | $0.36 | Detects ambient light intensity via light-dependent resistance changes |
+
 ---
 
 ## Pin Table
@@ -139,6 +148,8 @@ This document identifies, compares, and contrasts multiple off-the-shelf and cus
 | Pin Number / Designator | Subsystem / Component | Signal Name / Type | Description |
 | :--- | :--- | :--- | :--- |
 | **RA0 / AN0** | Microcontroller (PIC18F57Q43) | Analog Input | Receives conditioned 0–5V analog signal from the non-inverting op-amp stage |
+| **RA1** | Microcontroller (PIC18F57Q43) | Digital Output (GPIO) | Turns the LED on or off |
+| **RA2** | Microcontroller (PIC18F57Q43) | Digital Input (GPIO) | Reads the pushbutton state |
 | **RC2** | Microcontroller (PIC18F57Q43) | Digital Output (UART1 TX) | Transmits serial data through Connector 1 |
 | **RC3** | Microcontroller (PIC18F57Q43) | Digital Input (UART1 RX) | Receives external serial commands through Connector 1 |
 | **Connector Pin 1** | External Interface | Digital / Serial | UART RX connection line |
