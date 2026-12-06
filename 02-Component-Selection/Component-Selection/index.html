@@ -518,6 +518,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#summary-of-final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pin-table" class="md-nav__link">
     <span class="md-ellipsis">
       Pin Table
@@ -703,6 +712,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#summary-of-final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of Final Major Components
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pin-table" class="md-nav__link">
     <span class="md-ellipsis">
       Pin Table
@@ -852,6 +870,58 @@
   * Maximum output current is rated slightly lower or subject to variance compared to classic 1.5A variants</p>
 <p><strong>Choice:</strong> Option 1: STMicroelectronics L7805CV Linear Regulator<br>
 <strong>Rationale:</strong> We chose the STMicro regulator because it's a dependable, standard part that gives us a clean 5V output without adding switching noise to our sensitive analog sensor lines. The TO-220 package also makes it simple to mount and handle during testing.</p>
+<h2 id="summary-of-final-major-components">Summary of Final Major Components</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ref. Des.</th>
+<th style="text-align: left;">Component Role</th>
+<th style="text-align: left;">Manufacturer</th>
+<th style="text-align: left;">Part Number</th>
+<th style="text-align: center;">Prototype Cost</th>
+<th style="text-align: center;">Production Cost</th>
+<th style="text-align: left;">Subsystem Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>U1</strong></td>
+<td style="text-align: left;">Microcontroller</td>
+<td style="text-align: left;">Microchip Technology</td>
+<td style="text-align: left;"><code>DM164150</code> (<code>PIC18F57Q43</code> Curiosity Nano)</td>
+<td style="text-align: center;">$10.61</td>
+<td style="text-align: center;">$9.99</td>
+<td style="text-align: left;">Reads conditioned analog sensor voltage via ADC, runs firmware logic, and communicates via UART</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>U2</strong></td>
+<td style="text-align: left;">Quad Operational Amplifier</td>
+<td style="text-align: left;">Microchip Technology</td>
+<td style="text-align: left;"><code>MCP6004-I/P</code></td>
+<td style="text-align: center;">$0.60</td>
+<td style="text-align: center;">$0.45</td>
+<td style="text-align: left;">Buffers and scales the photoresistor voltage divider signal (<code>0–5 V</code> rail-to-rail)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>U3</strong></td>
+<td style="text-align: left;">+5 V Linear Voltage Regulator</td>
+<td style="text-align: left;">STMicroelectronics</td>
+<td style="text-align: left;"><code>L7805CV</code></td>
+<td style="text-align: center;">$1.14</td>
+<td style="text-align: center;">$0.55</td>
+<td style="text-align: left;">Steps down the external DC input voltage to a regulated <code>+5 V</code> rail</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>R1</strong></td>
+<td style="text-align: left;">Ambient Light Sensor (Photoresistor)</td>
+<td style="text-align: left;">Advanced Photonix</td>
+<td style="text-align: left;"><code>PDV-P8103</code></td>
+<td style="text-align: center;">$0.77</td>
+<td style="text-align: center;">$0.36</td>
+<td style="text-align: left;">Detects ambient light intensity via light-dependent resistance changes</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="pin-table">Pin Table</h2>
 <table>
@@ -869,6 +939,18 @@
 <td style="text-align: left;">Microcontroller (PIC18F57Q43)</td>
 <td style="text-align: left;">Analog Input</td>
 <td style="text-align: left;">Receives conditioned 0–5V analog signal from the non-inverting op-amp stage</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RA1</strong></td>
+<td style="text-align: left;">Microcontroller (PIC18F57Q43)</td>
+<td style="text-align: left;">Digital Output (GPIO)</td>
+<td style="text-align: left;">Turns the LED on or off</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RA2</strong></td>
+<td style="text-align: left;">Microcontroller (PIC18F57Q43)</td>
+<td style="text-align: left;">Digital Input (GPIO)</td>
+<td style="text-align: left;">Reads the pushbutton state</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>RC2</strong></td>
