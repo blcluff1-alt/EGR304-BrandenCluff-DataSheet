@@ -485,6 +485,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-block-diagram-elements-meet-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Block Diagram Elements Meet Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
@@ -679,6 +688,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-block-diagram-elements-meet-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Block Diagram Elements Meet Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
@@ -739,6 +757,15 @@
 </li>
 <li><strong>Digital Serial (UART):</strong> Transmit (<code>TX</code> on pin <code>RC2</code>) and Receive (<code>RX</code> on pin <code>RC3</code>) signals interface with teammates' boards via dedicated 5V UART lines at pins 2 and 3 of Connector 1.</li>
 <li><strong>Shared Ground &amp; Power:</strong> Pin 8 of Connector 1 establishes a common ground (<code>GND</code>) across all team boards to maintain a consistent signal reference.</li>
+</ul>
+<h2 id="how-block-diagram-elements-meet-product-requirements">How Block Diagram Elements Meet Product Requirements</h2>
+<p>Each block in the subsystem block diagram supports our team's environmental monitoring requirements:</p>
+<ul>
+<li><strong>Ambient Light Sensor (Photoresistor):</strong> Fulfills the sensor requirement by converting incident light changes into a measurable resistance variation across ambient lighting conditions.</li>
+<li><strong>Signal Conditioning &amp; Low-Pass Filtering (<code>MCP6004</code> Op-Amp):</strong> Conditions the photoresistor voltage divider signal and provides low-pass filtering to smooth out noise before ADC sampling, ensuring a clean analog input within the microcontroller's range.</li>
+<li><strong>Power Regulation (9 V Input to +5 V Regulator):</strong> Steps down a 9 V DC source to a regulated +5 V rail to supply stable power to the analog conditioning stage, microcontroller, and connected subsystem circuitry.</li>
+<li><strong>Microcontroller Processing (<code>PIC18F57Q43</code> Curiosity Nano):</strong> Reads the conditioned analog light signal via its ADC, processes the light measurement, and prepares serial data for system integration.</li>
+<li><strong>Inter-Board Interface (Ribbon Cable Connector):</strong> Connects the light-sensing board to teammates' boards over shared ground and serial lines so light-level readings can be transmitted for display and system-level use.</li>
 </ul>
 <h2 id="block-diagram">Block Diagram</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../NEWBD.png" data-desc-position="bottom"><img alt="" src="../NEWBD.png"></a></p>
