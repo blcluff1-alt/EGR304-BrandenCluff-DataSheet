@@ -11,7 +11,7 @@ as part of<br>
 for<br>
 <font size= "5"> Team 202 </font><br>
 
-**Submission: month, DD, YYYY**
+**Submission: 12, 07, 2026**
 </center>
 
 # Low-Power Environmental Monitoring System
