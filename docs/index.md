@@ -28,7 +28,7 @@ This repository contains my individual subsystem for our team's EGR304 Embedded 
 
 The module processes sensor data, displays values on an LCD screen, and sends live data over UART to a central display. It runs on a custom regulated power circuit designed for efficiency and reliable operation.
 
-For full context on how this node integrates into our overall system, see our [Team Report](https://embedded-systems-design.github.io/EGR304TeamTemplate/).
+For full context on how this node integrates into our overall system, see our [Team Report]([https://embedded-systems-design.github.io/EGR304TeamTemplate/](https://asu-egr304-2026-f-202.github.io/ASU-EGR304-2026-F-202/02-Team-Organization/)).
 
 ---
 
